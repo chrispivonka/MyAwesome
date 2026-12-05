@@ -1,28 +1,25 @@
+# Weekly discovery of new awesome-lists. Failures of scheduled runs are tracked in one issue.
 name: Discover awesome-lists
 
 on:
   schedule:
     - cron: "0 6 * * 1" # Mondays 06:00 UTC
-  workflow_dispatch: {}
+  workflow_dispatch:
+
+permissions: {}
 
 concurrency:
   group: discover
   cancel-in-progress: false
 
 jobs:
-  discover:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-      - run: bun install --frozen-lockfile
-      - run: bun run discover
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          # The token GitHub auto-generates for this run — sufficient for
-          # read-only public API calls (search, README fetch) and raises
-          # the rate limit well above unauthenticated requests. No PAT needed.
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  task:
+    uses: chrispivonka/github-actions/.github/workflows/run-task.yml@v1
+    permissions:
+      contents: read
+      id-token: write
+      issues: write
+    with:
+      command: bun run discover
+      secret-env: DATABASE_URL
+    secrets: inherit # zizmor: ignore[secrets-inherit] the task's secrets reach reusable workflows only this way

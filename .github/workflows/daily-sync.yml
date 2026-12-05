@@ -1,38 +1,26 @@
+# Daily ingest, embed and rank: README changes across tracked lists, embeddings for new items,
+# and personalized recommendations. Failures of scheduled runs are tracked in one issue.
 name: Daily ingest, embed & rank
 
 on:
   schedule:
-    - cron: "0 7 * * *" # 07:00 UTC daily — after the weekly discovery run's data has settled
-  workflow_dispatch: {}
+    - cron: "0 7 * * *" # 07:00 UTC daily, after the weekly discovery run's data has settled
+  workflow_dispatch:
+
+permissions: {}
 
 concurrency:
   group: daily-sync
   cancel-in-progress: false
 
 jobs:
-  sync:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-      - run: bun install --frozen-lockfile
-
-      - name: Ingest README changes across tracked lists
-        run: bun run ingest
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Embed newly-ingested items
-        run: bun run embed
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-
-      - name: Rank + generate personalized recommendations
-        run: bun run rank
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+  task:
+    uses: chrispivonka/github-actions/.github/workflows/run-task.yml@v1
+    permissions:
+      contents: read
+      id-token: write
+      issues: write
+    with:
+      command: bun run ingest && bun run embed && bun run rank
+      secret-env: DATABASE_URL ANTHROPIC_API_KEY
+    secrets: inherit # zizmor: ignore[secrets-inherit] the task's secrets reach reusable workflows only this way
