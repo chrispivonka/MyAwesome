@@ -47,10 +47,10 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "dotenv": "^18.0.10",
-    "drizzle-kit": "^0.31.10",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^9",
-    "eslint-config-next": "16.2.10",
-    "sst": "^4.17.0",
+    "eslint-config-next": "16.5.0",
+    "sst": "^4.17.2",
     "tailwindcss": "^4",
     "typescript": "^5"
   },
