@@ -3,7 +3,7 @@
 # Patch and minor updates merge themselves once green (merge-when-green.yml); majors wait.
 version: 2
 updates:
-  - package-ecosystem: npm
+  - package-ecosystem: bun
     directory: /
     schedule:
       interval: weekly
