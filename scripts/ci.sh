@@ -8,4 +8,7 @@ export DATABASE_URL=postgresql://user:pass@localhost:5432/db NEXT_TELEMETRY_DISA
 bunx sst install
 bun run lint
 bunx tsc --noEmit
-bun run build
+# The OpenNext build that `sst deploy` runs (it runs `next build` first), at the version
+# sst.config.ts pins, so an update that only breaks the deploy bundle fails here, not on main.
+open_next=$(sed -nE 's/^[[:space:]]*openNextVersion: "([^"]+)".*/\1/p' sst.config.ts)
+npx --yes "@opennextjs/aws@${open_next:?openNextVersion not found in sst.config.ts}" build
