@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // OpenNext's Lambda bundles (scripts/ci.sh and `sst deploy` build them).
+    ".open-next/**",
     // SST's generated platform types + the required triple-slash
     // reference convention in sst.config.ts — not our code.
     ".sst/**",
