@@ -25,6 +25,19 @@ updates:
       prefix-development: chore
       include: scope
 
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      dependencies:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: fix
+      include: scope
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
